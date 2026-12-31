@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(err=>{console.error('Offline setup failed',err);const note=document.createElement('p');note.setAttribute('role','status');note.textContent='오프라인 저장 실패 · 인터넷 연결 후 다시 열어 주세요.';document.body.append(note)});

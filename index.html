@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14c9c6"><title>짐 실어! 꼬마 선장</title>
+<link rel="stylesheet" href="./style.css"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon192.png"></head>
+<body><main class="app lobby">
+<div id="sea" aria-hidden="true">
+<img class="bay" data-scene src="./bay.webp" alt="">
+<div id="boat"><img src="./tug.webp" alt=""></div>
+</div>
+<header><a href="./index.html" aria-label="처음으로"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="16" cy="7" r="4"/><path d="M16 11v17M10 15h12M4 20q12 16 24 0M4 24v-5l5 1m14 0 5-1v5"/></svg><span>짐 실어! 꼬마 선장</span></a><b id="turn"></b><span id="goal"></span><button id="help-open" aria-label="도움말">?</button></header>
+<section id="start">
+<h1>짐 실어! <b>꼬마 선장</b></h1>
+<div class="panel">
+<h2>주문에 맞는 짐을 찾아요</h2><p>10번의 기회! 라이벌보다 많이 득점하면 승리</p>
+<button id="begin" data-start class="primary">시작하기　›</button>
+<button id="friend">친구 항로 코드 입력</button>
+</div></section>
+<section id="game" hidden>
+<div class="scorebar"><span>나 <b id="score"></b></span><span>라이벌 <b id="rival"></b></span></div>
+<div class="wharf">
+<div id="log" aria-live="polite"></div>
+
+<div class="wind"><strong id="rule"></strong></div>
+<div id="lanes" aria-label="항구별 짐 선택"></div>
+</div>
+<div class="panel">
+<h2 id="choice"></h2>
+<div class="actions"><button id="accept" data-play data-action class="primary"><span id="verb">짐 싣기</span><small id="accept-hint"></small></button><button id="pass" data-action>넘기기<small id="pass-hint"></small></button></div>
+<div class="utility"><button id="unload" data-play data-action>짐 내리기</button><button id="rest" data-action>쉬기 · 연료 +1</button></div>
+</div></section>
+<section id="graduation" data-practice-result hidden>
+<div class="panel">
+<h2 id="outcome" tabindex="-1"></h2>
+<div class="tally"><div>귤 배달 <b>+6점</b></div><div>유리 보관 <b>+2점</b></div><div>남은 연료 2개 <b>+2점</b></div></div>
+<p>라이벌은 3턴 동안 모은 4점에<br>내가 넘긴 짐 2점을 더해 6점이에요.</p>
+<button class="primary" id="real" data-real>본게임 시작 · 10턴</button>
+<button id="again">연습 한 번 더</button><button id="lobby">첫 화면</button>
+</div></section>
+<section id="result" data-result hidden><div class="panel">
+<h2 id="result-title" tabindex="-1">항해 완료!</h2>
+<div class="final"><strong id="final-score"></strong>점</div>
+<div>라이벌 <b id="final-rival"></b>점 · <span id="result-code"></span></div>
+<p id="result-detail"></p><p id="feedback"></p>
+<button id="retry" data-retry class="primary">같은 항로 다시 도전</button>
+<div class="utility"><button id="new">새 항해</button><button id="share">기록 공유</button></div>
+<input id="share-text" readonly aria-label="공유할 기록">
+<div id="share-status" aria-live="polite"></div><button id="home">처음으로</button>
+</div></section>
+<div id="coach" data-tutorial hidden>
+<div class="spotFrame" aria-hidden="true"><svg class="tapHand" viewBox="0 0 64 72" aria-hidden="true"><circle cx="18" cy="16" r="12" fill="none" stroke="#ffe34a" stroke-width="3"/><path d="M24 58 8 40q-4-7 2-10 4-2 9 4l4 4-11-22q-3-6 2-9 6-3 9 4l8 15q2-6 9-3 6-4 11 1 6-1 8 6l3 10q3 12-6 23l-21 5Z" fill="#fffefa" stroke="#111931" stroke-width="3.8" stroke-linejoin="round"/><path d="M31 26l3 7m6-10 3 8m8-7 2 7" fill="none" stroke="#16213d" stroke-width="3" stroke-linecap="round"/><path d="M31 61 56 52l5 11-26 8Z" fill="#ffcf29" stroke="#141d32" stroke-width="3.5" stroke-linejoin="round"/></svg></div>
+<div class="coachBox" role="status" aria-live="polite" aria-atomic="true">
+<div class="progress"></div><strong></strong><p></p><small></small>
+</div></div>
+<div id="storage"></div>
+</main>
+<dialog id="invite-modal" aria-label="친구 기록에 도전하기"><button id="back" aria-label="닫기">×</button><label for="challenge-input">친구와 같은 항로에서 겨루기</label>
+<form id="invite"><input id="challenge-input" placeholder="항로 코드 또는 공유 문장" autocomplete="off" maxlength="160"><button id="challenge">도전</button></form>
+<div id="error" role="alert"></div></dialog>
+<dialog id="help" aria-labelledby="guide"><h2 id="guide">선장 수첩</h2><span id="code"></span>
+<p>짐을 고르고 짐 싣기를 눌러요. 10턴 안에 라이벌보다 많은 점수를 모으면 승리!</p>
+<p><b>짐 싣기</b>　주문과 같으면 6점을 받고 바로 내려요. 다르면 2점을 받고 짐칸을 차지해요. 순풍 보너스 1점은 카드 점수에 포함돼요. 짐을 싣기 전엔 항상 빈칸이 필요해요.</p>
+<p><b>넘기기</b>　연료 1개로 다음 항구에 보내요. 라이벌이 주문에 맞으면 4점, 아니면 2점을 받아요.</p>
+<p><b>짐 내리기 / 쉬기</b>　짐 하나당 1점을 받고 모두 내리거나, 연료 1개를 채워요. 매 행동마다 한 턴이 지나고 라이벌도 매번 목표 항구의 주문이 맞으면 2점, 다르면 1점을 얻어요. 넘긴 짐의 점수는 별도예요. 마지막에 남은 연료는 개당 1점이에요.</p>
+<p>친구의 공유 문장을 붙여 넣으면 같은 조건에서 기록을 겨뤄요.</p>
+<button id="learn">3턴 연습 다시 하기</button>
+<button class="primary" id="help-close">알겠어요</button></dialog>
+<script type="module" src="./app.mjs"></script><script src="./register.js"></script></body></html>
